@@ -26,6 +26,7 @@
     origConnect.call(limiter, ctx.destination);
     origConnect.call(limiter, analyser);
     origConnect.call(limiter, record);
+    for (const n of [volume, panic, limiter, analyser, record]) n.__studioMaster = true;
     m = { ctx, input: volume, volume, panic, limiter, analyser, record };
     masters.set(ctx, m);
     window.studioAudio.current = m;
@@ -34,8 +35,9 @@
 
   AudioNode.prototype.connect = function (dest, ...rest) {
     // Only the live context's speakers. Strudel also renders reverbs in OfflineAudioContexts:
-    // leave those alone.
-    if (dest instanceof AudioDestinationNode && dest.context instanceof AudioContext) {
+    // leave those alone. And never reroute the master chain's own nodes (that would make a loop,
+    // which browsers silence).
+    if (dest instanceof AudioDestinationNode && dest.context instanceof AudioContext && !this.__studioMaster) {
       try {
         return origConnect.call(this, master(dest.context).input, ...rest);
       } catch (err) {

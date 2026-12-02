@@ -214,6 +214,8 @@ function soundKnown(sound, known, mine) {
   if (!known) return true;
   const [bank, s] = sound.includes(':') ? sound.split(':') : [null, sound];
   const name = String(s).toLowerCase().split(':')[0];
+  // .bank() renames every sound in the layer, synths included ("white" -> "RolandTR909_white")
+  if (bank && (SYNTHS.includes(name) || name.startsWith('gm_') || name.startsWith('z_'))) return false;
   if (SYNTHS.includes(name) || name.startsWith('gm_') || name.startsWith('z_') || mine.has(name)) return true;
   if (!bank) return known.names.includes(name);
   const b = known.alias?.[bank] || bank;

@@ -44,6 +44,10 @@ const view = ed.editor; // CodeMirror EditorView
 // (mute/solo, loop, visuals). The tweaks never touch your file.
 ed.evaluate = async (autostart = true) => {
   ed.flash();
+  // Strudel loads its audio effects (worklets) on the first mouse click. Wait for that, so the
+  // very first notes don't fail (e.g. .crush). Don't wait forever: keyboard starts have no click.
+  await ed.prebaked;
+  await Promise.race([globalThis.initAudioOnFirstClick?.(), new Promise((r) => setTimeout(r, 1500))]);
   await ed.repl.evaluate(studioCode(ed.code), autostart);
 };
 
