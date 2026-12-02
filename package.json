@@ -1,0 +1,21 @@
+{
+  "name": "strudel-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Make music with Strudel and your coding agent, no music or coding experience needed.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "start": "node studio/serve.mjs --open",
+    "check": "node scripts/check.mjs",
+    "intake": "node scripts/intake.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "@strudel/core": "1.2.6",
+    "@strudel/mini": "1.2.6",
+    "@strudel/tonal": "1.2.6",
+    "@strudel/transpiler": "1.2.6",
+    "@strudel/repl": "1.3.0"
+  }
+}

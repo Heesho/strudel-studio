@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strudel Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <!-- must run before Strudel loads: routes all sound through volume + limiter + meter + recorder -->
+    <script src="/master.js"></script>
+  </head>
+  <body class="learn">
+    <header id="bar">
+      <div class="brand">🎛 <b>Strudel Studio</b></div>
+
+      <label class="field">
+        <span>Song</span>
+        <select id="song"></select>
+      </label>
+
+      <div class="transport">
+        <button id="play" class="big" title="Play (Ctrl+Enter in the code also works)">▶ Play</button>
+        <button id="stop" title="Stop">■</button>
+        <button id="panic" class="danger" title="Cut all sound right now">Panic</button>
+      </div>
+
+      <label class="field vol" title="Master volume (a limiter protects your ears)">
+        <span>Volume</span>
+        <input id="volume" type="range" min="0" max="1" step="0.01" />
+        <canvas id="meter" width="80" height="10"></canvas>
+      </label>
+
+      <div class="spacer"></div>
+
+      <div class="seg" id="view">
+        <button data-view="learn" class="on" title="Code, layers and notes">Learn</button>
+        <button data-view="show" title="Big code over visuals: for watching and videos">Show</button>
+      </div>
+      <button id="record" title="Record this tab (picture) with the studio's own sound">● Record</button>
+    </header>
+
+    <section id="compare">
+      <div class="versions">
+        <span class="label">Versions</span>
+        <div id="chips"></div>
+      </div>
+      <div id="ab" hidden>
+        <button id="pickA" class="ab" title="Play version A (key: A)">A <small></small></button>
+        <button id="pickB" class="ab" title="Play version B (key: B)">B <small></small></button>
+        <button id="keep" class="keep" title="Remember that you liked the one playing now">♥ Keep this one</button>
+      </div>
+      <div class="loop" title="Loop a few bars so you can compare at the same spot">
+        <label><input id="loopOn" type="checkbox" /> Loop bars</label>
+        <input id="loopFrom" type="number" min="1" value="1" /> <span>for</span>
+        <input id="loopLen" type="number" min="1" value="4" />
+      </div>
+    </section>
+
+    <section id="note" hidden>
+      <div class="note-main"><b id="noteTitle"></b> <span id="noteText"></span></div>
+      <div class="note-listen" id="noteListen"></div>
+    </section>
+
+    <section id="alert" hidden></section>
+
+    <main>
+      <div id="editor-wrap">
+        <strudel-editor id="editor"><!-- // loading… --></strudel-editor>
+      </div>
+      <aside id="side">
+        <h3>Layers <small>solo one to hear what it is</small></h3>
+        <div id="layers"></div>
+        <h3>Messages</h3>
+        <div id="log"></div>
+      </aside>
+    </main>
+
+    <div id="toast" hidden></div>
+
+    <script type="module" src="/studio.js"></script>
+  </body>
+</html>

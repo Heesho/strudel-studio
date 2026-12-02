@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "strudel-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["studio/serve.mjs", "--port", "4321"],
+      "port": 4321
+    }
+  ]
+}
